@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.local
+*.local
+.DS_Store
+
+# Keep private GTM launch kit out of public repo
+launch-kit/
