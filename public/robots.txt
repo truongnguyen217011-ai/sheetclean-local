@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://truongnguyen217011-ai.github.io/sheetclean-local/sitemap.xml

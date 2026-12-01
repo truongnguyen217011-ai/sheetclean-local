@@ -1,54 +1,45 @@
-# SheetClean Local
+# SheetClean Local — 100% Offline CSV & Excel Cleaner, Merger & Financial Reconciler
 
-**100% client-side, offline-first CSV & Excel data cleaner, batch file merger, and 2-table financial reconciler.**  
-Zero bytes uploaded to any server. All parsing, cleaning, merging, reconciliation, and exporting run strictly inside browser memory.
+![SheetClean Local Cover](./public/og-cover.png)
 
-## Features
+> **Stop uploading sensitive financial spreadsheets to random online CSV converters.**
+> Clean dirty CSV/Excel files, merge multi-file exports, and reconcile **Orders vs. Payout Statements** directly in your browser — with **0 bytes ever uploaded to any server**.
 
-- **1. Clean Data (Free up to 1,000 rows · Pro unlimited)**:
-  - Auto-detects CSV delimiters (`,`, `;`, `\t`), strips UTF-8 BOM, detects mojibake, and gracefully falls back to Windows-1252 when needed.
-  - Parses `.csv`, `.tsv`, `.xlsx`, and `.xls`.
-  - 8 modular cleaning rules with live before/after diff stats:
-    1. Trim leading/trailing & collapse internal whitespace
-    2. Remove completely empty rows
-    3. Deduplicate rows (all columns or selected key columns)
-    4. Normalize dates (`DD/MM/YYYY`, `YYYY-MM-DD`, `MM-DD-YYYY`, `DD.MM.YYYY`, ISO) → `YYYY-MM-DD`
-    5. Normalize currencies & numbers (`$`, `₫`, `VND`, `USD`, thousand separators, `(1,200.50)` → `-1200.50`)
-    6. Unicode-safe text casing (`Title Case`, `UPPER`, `lower` — supports Vietnamese diacritics)
-    7. Standardize emails & digits-only phone numbers
-    8. Clean column headers (trim, auto-deduplicate, optional `snake_case`)
-  - UTF-8 with BOM CSV export (opens Vietnamese characters cleanly in Microsoft Excel).
-- **2. Batch Merge (Pro · Demo Preview Free)**:
-  - Combine multiple CSV/Excel files with **Union** or **Intersect** header strategies + optional `source_file` column tagging.
-- **3. Reconcile 2 Tables (Pro · Demo Preview Free)**:
-  - Compare Orders vs Payouts / Invoices vs Bank Statements by key column + optional amount column with configurable tolerance.
-  - Categorizes **Matched**, **Amount Mismatch** (with exact diff), **Only in Table A**, **Only in Table B**, plus **Duplicate Key Warnings**.
-  - Exports a 5-sheet `.xlsx` report (`Summary`, `Matched`, `Amount Mismatch`, `Only in Table A`, `Only in Table B`).
-- **4. Recipes & Export (Pro)**:
-  - Save cleaning pipelines as `.json` Recipe files and replay next month in 1 click.
-- **Bilingual EN / VI** UI switcher.
+### Try It Live (Free Forever — No Signup)
+- **Live Web App:** https://truongnguyen217011-ai.github.io/sheetclean-local/
+- **Pro Lifetime License ($19 once — Early Bird $12 with code `LAUNCH12`):** https://truongster65.gumroad.com/l/sheetclean-pro/LAUNCH12
 
-## Development
+---
+
+## Why SheetClean Local?
+1. **Verifiable 0-Upload Privacy:** Open Chrome/Edge DevTools → Network tab (or turn off Wi-Fi completely) and process payroll, bank statements, e-commerce orders, or customer lists with zero network traffic.
+2. **Built for Real-World Dirty Exports:** Handles UTF-8 / UTF-16 / Windows-1252 decoding, mojibake warnings, UTF-8 BOM CSV exports (so Excel opens Vietnamese & European accents properly), mixed date formats (`YYYY-MM-DD`), USD/VND/EUR currencies (`$1,250.00`, `1.250.000₫`, `(1,200.50)`), and deduplication.
+3. **2-Table Financial Reconcile:** Drop your **Orders CSV** and **Payout Statement CSV** → instantly separate **Matched**, **Missing Payouts**, and **Amount Mismatches** into a clean 5-sheet `.xlsx` workbook.
+4. **1-Click Reusable Recipes:** Save your cleaning pipeline as a portable `.json` Recipe and replay it on next week's export in one click.
+5. **Bilingual EN / VI UI + Instant Demo Mode:** Load realistic dirty sample datasets in 1 click to preview every tab before touching your own files.
+
+---
+
+## Free Forever vs. Pro Lifetime
+
+| Feature | Free Tier (Forever) | Pro Lifetime ($19 once / $12 Early Bird) |
+| :--- | :---: | :---: |
+| 100% Offline · 0 Bytes Uploaded | ✅ | ✅ |
+| Single-File Cleaning (8 modular rules) | Up to 1,000 rows | **Unlimited rows** |
+| Excel-Safe UTF-8 BOM `.csv` Export | ✅ | ✅ |
+| Batch Multi-File Merge (`source_file` tracking) | Demo Preview | **✅ Unlimited files** |
+| 2-Table Financial Reconcile (Missing & Mismatch) | Demo Preview | **✅ Included** |
+| 1-Click Saved `.json` Cleaning Recipes | Demo Preview | **✅ Included** |
+| Multi-Sheet `.xlsx` Export | Demo Preview | **✅ Included** |
+| Monthly Subscription Fee | $0 | **$0 (Pay once, use forever)** |
+
+---
+
+## Run Locally / Development
 
 ```bash
 npm install
-npm run dev
-```
-
-## Testing & Production Build
-
-```bash
-npm test
-npm run build
-```
-
-Built static files in `dist/` use `base: './'` so they deploy cleanly on GitHub Pages, Cloudflare Pages, Netlify, or local static hosting.
-
-## Gumroad License Configuration
-
-Copy `.env.example` to `.env` and fill in your Gumroad Product ID & Checkout URL:
-
-```env
-VITE_GUMROAD_PRODUCT_ID=your_gumroad_product_id
-VITE_GUMROAD_CHECKOUT_URL=https://gumroad.com/l/sheetclean-local-pro
+npm test        # 34/34 Vitest unit tests
+npm run dev     # Start local Vite dev server
+npm run build   # Type-check & production static build
 ```
