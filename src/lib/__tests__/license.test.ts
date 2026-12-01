@@ -21,6 +21,7 @@ describe('license.ts — Gumroad v2 verification & Free/Pro row limit gating', (
   });
 
   it('rejects empty key and unconfigured placeholder product ID before making network calls', async () => {
+    vi.stubEnv('VITE_GUMROAD_PRODUCT_ID', 'YOUR_GUMROAD_PRODUCT_ID');
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
     const { verifyGumroadLicenseKey } = await import('../license');
